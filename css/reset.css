@@ -1,0 +1,17 @@
+html, body, div, span, h1, h2, h3, p, a, button, input, select, textarea, img, nav, section, header, footer, form, label, ul, li {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-sizing: border-box;
+  font: inherit;
+  vertical-align: baseline;
+}
+body {
+  line-height: 1.5;
+}
+ol, ul {
+  list-style: none;
+}
+button, input, select, textarea {
+  font-family: inherit;
+}

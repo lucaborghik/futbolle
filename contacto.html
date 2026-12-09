@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futbolle | Contacto</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Futbolle</a>
+    <nav class="main-nav" aria-label="Navegacion principal">
+      <a href="index.html">Juego</a>
+      <a href="contacto.html">Contacto</a>
+      <button id="contactThemeToggle" class="icon-button" type="button" aria-label="Cambiar tema">Oscuro</button>
+    </nav>
+  </header>
+  <main class="contact-layout">
+    <section class="contact-card" aria-labelledby="contactTitle">
+      <p class="eyebrow">Ayuda y consultas</p>
+      <h1 id="contactTitle">Contacto</h1>
+      <form id="contactForm" novalidate>
+        <label for="contactName">Nombre</label>
+        <input id="contactName" type="text" placeholder="Tu nombre">
+        <label for="contactEmail">Correo electronico</label>
+        <input id="contactEmail" type="text" placeholder="nombre@ejemplo.com">
+        <label for="contactMessage">Mensaje</label>
+        <textarea id="contactMessage" rows="6" placeholder="Escribe tu mensaje"></textarea>
+        <p id="contactError" class="form-error" aria-live="polite"></p>
+        <button class="primary-button" type="submit">Enviar por correo</button>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Proyecto Futbolle - Desarrollo y Arquitecturas Web 2026</p>
+    <a href="https://github.com/" target="_blank" rel="noopener noreferrer">Codigo en GitHub</a>
+  </footer>
+  <div id="contactModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal-card">
+      <h2 id="contactModalTitle">Formulario enviado</h2>
+      <p>Se abrira tu herramienta de correo predeterminada.</p>
+      <button id="closeContactModal" class="primary-button" type="button">Aceptar</button>
+    </div>
+  </div>
+  <script src="js/contact.js"></script>
+</body>
+</html>

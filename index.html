@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futbolle | Adivina al jugador</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Futbolle</a>
+    <nav class="main-nav" aria-label="Navegacion principal">
+      <a href="index.html">Juego</a>
+      <a href="contacto.html">Contacto</a>
+      <button id="themeToggle" class="icon-button" type="button" aria-label="Cambiar tema">Oscuro</button>
+    </nav>
+  </header>
+  <main class="game-layout">
+    <section class="game-panel" aria-labelledby="gameTitle">
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow">Partida actual</p>
+          <h1 id="gameTitle">Adivina al jugador secreto</h1>
+        </div>
+        <div class="game-controls">
+          <label for="difficultySelect">Dificultad</label>
+          <select id="difficultySelect">
+            <option value="facil">Facil</option>
+            <option value="medio">Medio</option>
+            <option value="dificil">Dificil</option>
+          </select>
+        </div>
+      </div>
+      <div class="status-bar">
+        <p id="attemptCounter">Intentos restantes: 8</p>
+        <p id="timer">Tiempo: 00:00</p>
+        <p id="playerNameDisplay">Jugador: Invitado</p>
+      </div>
+      <section id="progressHint" class="progress-hint hidden" aria-live="polite"></section>
+      <section id="photoHint" class="photo-hint hidden" aria-label="Foto del jugador secreto">
+        <img id="secretPhoto" src="" alt="Foto desenfocada del jugador secreto">
+      </section>
+      <form id="guessForm" class="guess-form" autocomplete="off">
+        <div class="search-wrapper">
+          <label for="playerSearch">Nombre del jugador</label>
+          <input id="playerSearch" type="text" minlength="2" placeholder="Escribe al menos 3 letras" aria-autocomplete="list" aria-controls="suggestionList">
+          <ul id="suggestionList" class="suggestions hidden" role="listbox"></ul>
+        </div>
+        <button id="guessButton" class="primary-button" type="submit">Intentar</button>
+      </form>
+      <p id="gameMessage" class="game-message" aria-live="polite"></p>
+      <div class="board-header" aria-hidden="true">
+        <span>Jugador</span>
+        <span>Nacionalidad</span>
+        <span>Club</span>
+        <span>Posicion</span>
+        <span>Edad</span>
+        <span>Overall</span>
+        <span>Altura</span>
+      </div>
+      <section id="attemptBoard" class="attempt-board" aria-live="polite"></section>
+      <div class="game-actions">
+        <button id="restartButton" class="secondary-button" type="button">Nueva partida</button>
+        <button id="historyButton" class="secondary-button" type="button">Ver historial</button>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Proyecto Futbolle - Desarrollo y Arquitecturas Web 2026</p>
+    <a href="https://github.com/" target="_blank" rel="noopener noreferrer">Codigo en GitHub</a>
+  </footer>
+  <div id="nameModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+    <div class="modal-card">
+      <h2 id="nameModalTitle">Antes de comenzar</h2>
+      <form id="startForm">
+        <label for="humanName">Tu nombre</label>
+        <input id="humanName" type="text" placeholder="Ej: Luca" minlength="3">
+        <p id="startError" class="form-error" aria-live="polite"></p>
+        <button class="primary-button" type="submit">Iniciar partida</button>
+      </form>
+    </div>
+  </div>
+  <div id="resultModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="modal-card">
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p>
+      <button id="closeResultButton" class="primary-button" type="button">Cerrar</button>
+    </div>
+  </div>
+  <div id="historyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <div class="modal-card history-card">
+      <h2 id="historyTitle">Historial de partidas</h2>
+      <div class="history-controls">
+        <label for="historySort">Ordenar por</label>
+        <select id="historySort">
+          <option value="fecha">Fecha</option>
+          <option value="intentos">Intentos</option>
+        </select>
+      </div>
+      <div id="historyList" class="history-list"></div>
+      <button id="closeHistoryButton" class="secondary-button" type="button">Cerrar</button>
+    </div>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
